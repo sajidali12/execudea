@@ -29,6 +29,8 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\McpController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\ShopifyPortfolioController;
+use App\Http\Controllers\Admin\ShopifyStoreController as AdminShopifyStoreController;
 
 // Claude connector (MCP) for managing website content. Disabled unless MCP_TOKEN is set.
 Route::any('/mcp/{token?}', McpController::class)->middleware('throttle:60,1')->name('mcp');
@@ -74,6 +76,9 @@ Route::post('/contact', [ContactController::class, 'store'])->name('contact.stor
 Route::get('/payload-case-studies', function () {
     return view('payload-case-studies');
 })->name('payload-case-studies');
+
+// Shopify stores portfolio
+Route::get('/shopify-portfolio', [ShopifyPortfolioController::class, 'index'])->name('shopify-portfolio');
 
 // Internal team training guides
 Route::get('/git-presentation', function () {
@@ -139,6 +144,12 @@ Route::middleware(['auth', 'role:admin,editor'])->group(function () {
         ->except(['show'])
         ->names('admin.faqs');
     Route::patch('/admin/faqs/{faq}/toggle', [AdminFaqController::class, 'toggle'])->name('admin.faqs.toggle');
+
+    // Shopify portfolio stores (accessible to admin and editor)
+    Route::resource('/admin/shopify-stores', AdminShopifyStoreController::class)
+        ->except(['show'])
+        ->names('admin.shopify-stores');
+    Route::patch('/admin/shopify-stores/{shopify_store}/toggle', [AdminShopifyStoreController::class, 'toggle'])->name('admin.shopify-stores.toggle');
 
     // Courses Management Routes (accessible to admin and editor)
     Route::resource('/admin/courses', AdminCourseController::class)->names([

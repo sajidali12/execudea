@@ -19,6 +19,7 @@ class SitemapController extends Controller
             ['loc' => $base . '/contact'],
             ['loc' => $base . '/courses'],
             ['loc' => $base . '/payload-case-studies'],
+            ['loc' => $base . '/shopify-portfolio'],
         ]);
 
         Service::where('is_active', true)->get()->each(function ($service) use ($urls, $base) {

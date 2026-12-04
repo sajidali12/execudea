@@ -102,6 +102,10 @@
                         <i class="fas fa-question-circle"></i>
                         <span>FAQs</span>
                     </a>
+                    <a href="{{ route('admin.shopify-stores.index') }}" class="flex items-center space-x-2 py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 {{ request()->routeIs('admin.shopify-stores.*') ? 'sidebar-active' : '' }}">
+                        <i class="fab fa-shopify"></i>
+                        <span>Shopify Stores</span>
+                    </a>
                     <a href="{{ route('admin.courses.index') }}" class="flex items-center space-x-2 py-2.5 px-4 rounded transition duration-200 hover:bg-gray-700 {{ request()->routeIs('admin.courses.*') ? 'sidebar-active' : '' }}">
                         <i class="fas fa-graduation-cap"></i>
                         <span>Courses</span>
